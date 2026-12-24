@@ -1,0 +1,28 @@
+name: WindRoom autopost
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2,5,8,11,14 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: windroom-post
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python bot.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+      - run: |
+          git config user.name windroom-bot
+          git config user.email windroom-bot@users.noreply.github.com
+          git add state.json
+          git diff --cached --quiet || (git commit -m 'Update publication history' && git push)
