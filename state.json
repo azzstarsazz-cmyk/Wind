@@ -1,1 +1,20 @@
-["QSykkBxg", "fuG8eq6i", "7I8Kjzna"]
+{
+  "seen": [
+    "QSykkBxg",
+    "fuG8eq6i",
+    "7I8Kjzna"
+  ],
+  "posts": [],
+  "index": {
+    "client:0": 5,
+    "fps:0": 6,
+    "packs:0": 7,
+    "shaders:0": 8,
+    "pvp:0": 9,
+    "vanilla:0": 10,
+    "global:0": 11,
+    "modpacks:0": 12,
+    "home": 13
+  },
+  "pinned": true
+}
