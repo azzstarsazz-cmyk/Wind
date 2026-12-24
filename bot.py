@@ -1,6 +1,6 @@
 import os, json, html, pathlib, requests, random
 from datetime import datetime, timezone
-TOKEN=os.environ['9299456572:AAH_6U64bSQcLFsfGUUrjUek6eoL0uY-DVM']; CHANNEL=os.environ['CHANNEL_ID']
+TOKEN=os.environ['BOT_TOKEN']; CHANNEL=os.environ['CHANNEL_ID']
 STATE=pathlib.Path('state.json'); seen=json.loads(STATE.read_text()) if STATE.exists() else []
 headers={'User-Agent':'WindRoom/1.0 (Telegram content curator)'}
 def get(path,params=None):
